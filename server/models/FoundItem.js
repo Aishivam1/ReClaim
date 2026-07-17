@@ -2,10 +2,6 @@ const mongoose = require("mongoose");
 
 const foundItemSchema = new mongoose.Schema(
   {
-    itemCode: {
-      type: String,
-      unique: true,
-    },
 
     category: {
       type: String,
