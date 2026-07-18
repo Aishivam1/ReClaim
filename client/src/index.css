@@ -1,10 +1,32 @@
 @import "tailwindcss";
 
+/*
+  Claim Ticket theme — centralized here using Tailwind v4's @theme directive.
+  This generates real utility classes: bg-ink, text-brass, font-display, etc.
+  Once this is in place, swap the arbitrary values (bg-[#1B2430]) in the
+  components for these token classes (bg-ink) — same result, easier to update
+  the whole app from one place later.
+*/
+@theme {
+  --color-ink: #1b2430;
+  --color-parchment: #f6f1e7;
+  --color-panel: #efe9da;
+  --color-brass: #b8863b;
+  --color-brass-dark: #96692a;
+  --color-moss: #4b6656;
+  --color-rust: #a6512c;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
 body {
   margin: 0;
   padding: 0;
-  background-color: #f3f4f6;
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-parchment);
+  font-family: var(--font-body);
+  color: var(--color-ink);
 }
 
 * {

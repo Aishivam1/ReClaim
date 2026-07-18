@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
-
 import { getFoundItems } from "../api/foundItemApi";
-
 import FoundItemCard from "../components/FoundItemCard";
+
+// Same "Claim Ticket" theme as FoundItemDetails.jsx
+// ink #1B2430 · parchment #F6F1E7 · panel #EFE9DA · brass #B8863B / #96692A
+// display: Fraunces · body: Inter · mono: IBM Plex Mono
+// Move the two Google Fonts <link> tags into index.html once — see FoundItemDetails.jsx.
 
 function FoundItems() {
   const [items, setItems] = useState([]);
@@ -14,133 +17,152 @@ function FoundItems() {
   const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
+    const links = [
+      "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap",
+    ];
+    links.forEach((href) => {
+      if (!document.querySelector(`link[href="${href}"]`)) {
+        const el = document.createElement("link");
+        el.rel = "stylesheet";
+        el.href = href;
+        document.head.appendChild(el);
+      }
+    });
+  }, []);
+
+  useEffect(() => {
     loadItems();
   }, [search, category, status, sort, page]);
 
   const loadItems = async () => {
-    const response = await getFoundItems({
-      search,
-      category,
-      status,
-      sort,
-      page,
-    });
-
+    const response = await getFoundItems({ search, category, status, sort, page });
     setItems(response.data);
-
     setTotalPages(response.totalPages);
-
   };
 
+  const selectClass =
+    "w-full border border-[#1B2430]/15 rounded-md px-3 py-2 bg-white text-sm text-[#1B2430] " +
+    "focus:outline-none focus:ring-2 focus:ring-[#B8863B]/40 focus:border-[#B8863B] transition-colors";
+
+  const labelClass =
+    "block font-['IBM_Plex_Mono'] text-[10px] uppercase tracking-[0.15em] text-[#1B2430]/45 mb-1.5";
+
   return (
-    <div className="p-6">
-      {/* Header */}
+    <div className="min-h-screen bg-[#F6F1E7] font-['Inter']">
+      <div className="max-w-7xl mx-auto px-6 py-10">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-4 mb-8">
+          <div>
+            <p className="font-['IBM_Plex_Mono'] text-[11px] uppercase tracking-[0.2em] text-[#B8863B] mb-2">
+              Lost &amp; Found Registry
+            </p>
+            <h1 className="font-['Fraunces'] text-4xl font-medium text-[#1B2430] leading-tight">
+              Found Items
+            </h1>
+            <p className="text-[#1B2430]/60 mt-1">
+              {items.length} item{items.length === 1 ? "" : "s"} on record this page
+            </p>
+          </div>
 
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-800">Found Items</h1>
-
-          <p className="text-gray-500 mt-1">Manage and track found items</p>
+          <button
+            className="inline-flex items-center gap-2 bg-[#B8863B] hover:bg-[#96692A] text-white
+            px-5 py-2.5 rounded-md font-['Fraunces'] font-medium tracking-wide
+            shadow-[0_10px_25px_-8px_rgba(184,134,59,0.5)] transition-all hover:-translate-y-0.5
+            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8863B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E7]"
+          >
+            <span className="text-lg leading-none">+</span>
+            Log Found Item
+          </button>
         </div>
 
-        <button className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
-          + Add Found Item
-        </button>
-      </div>
+        {/* Toolbar */}
+        <div className="bg-white rounded-lg shadow-[0_10px_30px_-15px_rgba(27,36,48,0.2)] border border-[#1B2430]/[0.06] p-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+            <div className="md:col-span-1">
+              <label className={labelClass}>Search</label>
+              <input
+                type="text"
+                placeholder="Title, brand, area…"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className={selectClass}
+              />
+            </div>
 
-      {/* Toolbar */}
+            <div>
+              <label className={labelClass}>Category</label>
+              <select value={category} onChange={(e) => setCategory(e.target.value)} className={selectClass}>
+                <option value="">All Categories</option>
+                <option value="Bag">Bag</option>
+                <option value="Phone">Phone</option>
+                <option value="Wallet">Wallet</option>
+                <option value="Laptop">Laptop</option>
+                <option value="ID Card">ID Card</option>
+              </select>
+            </div>
 
-      <div className="bg-white rounded-xl shadow-md p-5 mb-6">
-        <div className="flex flex-col md:flex-row gap-4">
-          {/* Search */}
+            <div>
+              <label className={labelClass}>Status</label>
+              <select value={status} onChange={(e) => setStatus(e.target.value)} className={selectClass}>
+                <option value="">All Status</option>
+                <option value="FOUND">Found</option>
+                <option value="VERIFICATION_PENDING">Verification Pending</option>
+                <option value="CLAIMED">Claimed</option>
+                <option value="RETURNED">Returned</option>
+              </select>
+            </div>
 
-          <input
-            type="text"
-            placeholder="Search items..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="flex-1 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-          {/* Category */}
-
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="border rounded-lg px-4 py-2"
-          >
-            <option value="">All Categories</option>
-
-            <option value="Bag">Bag</option>
-
-            <option value="Phone">Phone</option>
-
-            <option value="Wallet">Wallet</option>
-
-            <option value="Laptop">Laptop</option>
-
-            <option value="ID Card">ID Card</option>
-          </select>
-
-          {/* Status */}
-
-          <select
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-            className="border rounded-lg px-4 py-2"
-          >
-            <option value="">All Status</option>
-
-            <option value="FOUND">FOUND</option>
-
-            <option value="VERIFICATION_PENDING">VERIFICATION PENDING</option>
-
-            <option value="CLAIMED">CLAIMED</option>
-
-            <option value="RETURNED">RETURNED</option>
-          </select>
-          {/* Sort */}
-
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-            className="border rounded-lg px-4 py-2"
-          >
-            <option value="">Sort by</option>
-
-            <option value="newest">Newest First</option>
-
-            <option>Oldest First</option>
-          </select>
+            <div>
+              <label className={labelClass}>Sort By</label>
+              <select value={sort} onChange={(e) => setSort(e.target.value)} className={selectClass}>
+                <option value="">Default</option>
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
+          </div>
         </div>
-      </div>
 
-      {/* Items Grid */}
+        {/* Items Grid */}
+        {items.length === 0 ? (
+          <div className="text-center py-20 border border-dashed border-[#1B2430]/15 rounded-lg bg-white/40">
+            <p className="font-['Fraunces'] text-xl text-[#1B2430]/70 mb-1">No items match this search</p>
+            <p className="text-sm text-[#1B2430]/45">Try clearing a filter or checking back later.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {items.map((item) => (
+              <FoundItemCard key={item._id} item={item} />
+            ))}
+          </div>
+        )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {items.map((item) => (
-          <FoundItemCard key={item._id} item={item} />
-        ))}
-      </div>
-      <div className="flex justify-center items-center gap-5 mt-8">
-        <button
-          disabled={page === 1}
-          onClick={() => setPage(page - 1)}
-          className="px-5 py-2 bg-gray-200 rounded-lg disabled:opacity-50"
-        >
-          ← Previous
-        </button>
+        {/* Pagination */}
+        <div className="flex justify-center items-center gap-6 mt-10">
+          <button
+            disabled={page === 1}
+            onClick={() => setPage(page - 1)}
+            className="px-5 py-2 rounded-md border border-[#1B2430]/15 text-[#1B2430] text-sm font-medium
+            bg-white hover:border-[#B8863B] hover:text-[#B8863B] transition-colors
+            disabled:opacity-40 disabled:hover:border-[#1B2430]/15 disabled:hover:text-[#1B2430]"
+          >
+            ← Previous
+          </button>
 
-        <span className="font-semibold">
-          Page {page} of {totalPages}
-        </span>
+          <span className="font-['IBM_Plex_Mono'] text-xs uppercase tracking-[0.15em] text-[#1B2430]/50">
+            Page {page} of {totalPages}
+          </span>
 
-        <button
-          disabled={page === totalPages}
-          onClick={() => setPage(page + 1)}
-          className="px-5 py-2 bg-blue-600 text-white rounded-lg disabled:opacity-50"
-        >
-          Next →
-        </button>
+          <button
+            disabled={page === totalPages}
+            onClick={() => setPage(page + 1)}
+            className="px-5 py-2 rounded-md bg-[#B8863B] hover:bg-[#96692A] text-white text-sm font-medium
+            transition-colors disabled:opacity-40"
+          >
+            Next →
+          </button>
+        </div>
       </div>
     </div>
   );

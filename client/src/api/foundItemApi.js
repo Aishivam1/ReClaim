@@ -31,3 +31,10 @@ export const getFoundItems = async (params = {}) => {
 
   return data;
 };
+export const getFoundItemById = async (id) => {
+  const response = await fetch(`${API_URL}/${id}`);
+
+  const data = await response.json();
+
+  return data;
+};

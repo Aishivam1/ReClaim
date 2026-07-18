@@ -15,6 +15,8 @@ import {
   Book,
 } from "lucide-react";
 
+// Same "Claim Ticket" theme — see FoundItemDetails.jsx / FoundItems.jsx / FoundItemCard.jsx
+// ink #1B2430 · panel #EFE9DA · brass #B8863B
 
 const iconMap = {
   Bag: Briefcase,
@@ -27,9 +29,7 @@ const iconMap = {
   Electronics: Headphones,
 };
 
-
 function ItemImage({ image, category }) {
-
   if (image) {
     return (
       <img
@@ -40,22 +40,16 @@ function ItemImage({ image, category }) {
     );
   }
 
-
-  const Icon =
-    iconMap[category] || Package;
-
+  const Icon = iconMap[category] || Package;
 
   return (
-    <div className="w-full h-48 flex items-center justify-center bg-gray-100">
-
-      <Icon
-        size={80}
-        className="text-gray-400"
-      />
-
+    <div className="w-full h-48 flex flex-col items-center justify-center gap-2 bg-[#EFE9DA]">
+      <Icon size={56} strokeWidth={1.5} className="text-[#1B2430]/30" />
+      <span className="font-['IBM_Plex_Mono'] text-[10px] uppercase tracking-[0.15em] text-[#1B2430]/35">
+        No Photo
+      </span>
     </div>
   );
 }
-
 
 export default ItemImage;
