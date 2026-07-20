@@ -75,15 +75,15 @@ function FoundItemDetails() {
     <div className="min-h-screen bg-[#F6F1E7] py-12 font-['Inter']">
       <div className="max-w-5xl mx-auto px-6">
         {/* Back Button */}
-        <button
-          onClick={() => window.history.back()}
+        <Link
+          to="/found-items"
           className="group mb-8 inline-flex items-center gap-2 text-xs font-['IBM_Plex_Mono'] uppercase tracking-[0.15em] text-[#1B2430]/60 hover:text-[#B8863B] transition-colors"
         >
           <span className="transition-transform group-hover:-translate-x-1">
             ←
           </span>
           Back to Found Items
-        </button>
+        </Link>
 
         {/* Card */}
         <div className="relative bg-white rounded-lg shadow-[0_20px_50px_-15px_rgba(27,36,48,0.25)] border border-[#1B2430]/[0.06]">

@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import FoundItems from "./pages/FoundItems";
 import FoundItemDetails from "./pages/FoundItemDetails";
 import ClaimItem from "./pages/ClaimItem";
+import MyClaims from "./pages/MyClaims";
 
 function NotFound() {
   return (
@@ -32,6 +33,7 @@ function App() {
           <Route path="/found-items/:id" element={<FoundItemDetails />} />
           <Route path="*" element={<NotFound />} />
           <Route path="/found-items/:id/claim" element={<ClaimItem />} />
+          <Route path="/my-claims" element={<MyClaims />} />
         </Routes>
       </div>
     </BrowserRouter>

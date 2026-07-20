@@ -38,3 +38,58 @@ export const getFoundItemById = async (id) => {
 
   return data;
 };
+export const claimItem = async (id, claimData) => {
+  const response = await fetch(`${API_URL}/${id}/claim`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(claimData),
+  });
+
+  const data = await response.json();
+
+  return data;
+};
+export const updateClaim = async (id, formData) => {
+  const response = await fetch(`${API_URL}/${id}/claim`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(formData),
+  });
+
+  return await response.json();
+};
+export const getMyClaims = async () => {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/found-items/my-claims",
+    );
+
+    return await response.json();
+  } catch (error) {
+    return {
+      success: false,
+      message: error.message,
+    };
+  }
+};
+export const deleteClaim = async (id) => {
+  try {
+    const response = await fetch(
+      `http://localhost:5000/api/found-items/${id}/claim`,
+      {
+        method: "DELETE",
+      },
+    );
+
+    return await response.json();
+  } catch (error) {
+    return {
+      success: false,
+      message: error.message,
+    };
+  }
+};

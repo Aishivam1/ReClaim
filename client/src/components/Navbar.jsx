@@ -19,11 +19,16 @@ function Navbar() {
         <nav className="flex items-center gap-6">
           <Link
             to="/found-items"
-            className={`font-mono text-xs uppercase tracking-[0.12em] transition-colors ${
-              isActive ? "text-brass" : "text-ink/50 hover:text-ink"
-            }`}
+            className="font-mono text-xs uppercase tracking-wide text-ink/60 hover:text-brass"
           >
             Found Items
+          </Link>
+
+          <Link
+            to="/my-claims"
+            className="font-mono text-xs uppercase tracking-wide text-ink/60 hover:text-brass"
+          >
+            My Claims
           </Link>
         </nav>
       </div>

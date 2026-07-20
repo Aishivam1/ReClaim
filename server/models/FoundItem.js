@@ -2,7 +2,6 @@ const mongoose = require("mongoose");
 
 const foundItemSchema = new mongoose.Schema(
   {
-
     category: {
       type: String,
       required: true,
@@ -61,6 +60,39 @@ const foundItemSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+
+    claimDetails: {
+      studentName: {
+        type: String,
+        trim: true,
+      },
+
+      enrollmentNumber: {
+        type: String,
+        trim: true,
+      },
+
+      phone: {
+        type: String,
+        trim: true,
+      },
+
+      email: {
+        type: String,
+        trim: true,
+      },
+
+      hiddenIdentification: {
+        type: String,
+        trim: true,
+      },
+
+      additionalNotes: {
+        type: String,
+        trim: true,
+      },
+    },
+
     receivedDate: {
       type: Date,
       required: true,

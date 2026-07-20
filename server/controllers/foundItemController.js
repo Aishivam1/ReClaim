@@ -145,6 +145,157 @@ const updateFoundItem = async (req, res) => {
     });
   }
 };
+// Claim Found Item
+const claimFoundItem = async (req, res) => {
+  try {
+    const foundItem = await FoundItem.findById(req.params.id);
+
+    if (!foundItem) {
+      return res.status(404).json({
+        success: false,
+        message: "Found item not found",
+      });
+    }
+
+    if (foundItem.status !== "FOUND") {
+      return res.status(400).json({
+        success: false,
+        message: "This item is not available for claiming.",
+      });
+    }
+
+    foundItem.claimDetails = {
+      studentName: req.user.studentName,
+      enrollmentNumber: req.user.enrollmentNumber,
+      phone: req.body.phone,
+      email: req.body.email,
+      hiddenIdentification: req.body.hiddenIdentification,
+      additionalNotes: req.body.additionalNotes,
+    };
+
+    foundItem.status = "VERIFICATION_PENDING";
+
+    await foundItem.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Claim request submitted successfully",
+      data: foundItem,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+// Update Claim
+const updateClaim = async (req, res) => {
+  console.log("✅ updateClaim controller called");
+  try {
+    const foundItem = await FoundItem.findById(req.params.id);
+
+    if (!foundItem) {
+      return res.status(404).json({
+        success: false,
+        message: "Found item not found",
+      });
+    }
+
+    // Only pending claims can be edited
+    if (foundItem.status !== "VERIFICATION_PENDING") {
+      return res.status(400).json({
+        success: false,
+        message: "Claim can no longer be edited.",
+      });
+    }
+
+    foundItem.claimDetails = {
+      studentName: req.user.name,
+      enrollmentNumber: req.user.enrollmentNumber,
+      phone: req.body.phone,
+      email: req.body.email,
+      hiddenIdentification: req.body.hiddenIdentification,
+      additionalNotes: req.body.additionalNotes,
+    };
+
+    await foundItem.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Claim updated successfully",
+      data: foundItem,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+// Get My Claims
+const getMyClaims = async (req, res) => {
+  try {
+    // Temporary: hardcoded student
+    const enrollmentNumber = req.user.enrollmentNumber;
+
+    const claims = await FoundItem.find({
+      "claimDetails.enrollmentNumber": enrollmentNumber,
+    }).sort({ updatedAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      count: claims.length,
+      data: claims,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+// Delete Claim
+const deleteClaim = async (req, res) => {
+  try {
+    const foundItem = await FoundItem.findById(req.params.id);
+
+    if (!foundItem) {
+      return res.status(404).json({
+        success: false,
+        message: "Found item not found",
+      });
+    }
+
+    if (foundItem.status !== "VERIFICATION_PENDING") {
+      return res.status(400).json({
+        success: false,
+        message: "Only pending claims can be cancelled.",
+      });
+    }
+    if (foundItem.claimDetails.enrollmentNumber !== req.user.enrollmentNumber) {
+      return res.status(403).json({
+        success: false,
+        message: "You cannot cancel this claim.",
+      });
+    }
+    foundItem.claimDetails = undefined;
+    foundItem.status = "FOUND";
+
+    await foundItem.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Claim cancelled successfully",
+      data: foundItem,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
 // Delete Found Item
 const deleteFoundItem = async (req, res) => {
   try {
@@ -174,5 +325,9 @@ module.exports = {
   getAllFoundItems,
   getFoundItemById,
   updateFoundItem,
+  claimFoundItem,
+  updateClaim,
+  getMyClaims,
+  deleteClaim,
   deleteFoundItem,
 };
