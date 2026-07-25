@@ -1,95 +1,135 @@
-const API_URL = "http://localhost:5000/api/found-items";
+import axios from "axios";
+const api = axios.create({
+  baseURL: "http://localhost:5000/api/found-items",
+});
 
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return config;
+});
+
+export const createFoundItem = async (itemData) => {
+  try {
+    const response = await api.post("/", itemData);
+
+    return response.data;
+  } catch (error) {
+    return error.response.data;
+  }
+};
 export const getFoundItems = async (params = {}) => {
-  const query = new URLSearchParams();
+  try {
+    const response = await api.get("/", {
+      params,
+    });
 
-  if (params.search) {
-    query.append("search", params.search);
+    return response.data;
+  } catch (error) {
+    return error.response.data;
   }
-
-  if (params.category) {
-    query.append("category", params.category);
-  }
-
-  if (params.status) {
-    query.append("status", params.status);
-  }
-
-  if (params.sort) {
-    query.append("sort", params.sort);
-  }
-
-  if (params.page) {
-    query.append("page", params.page);
-  }
-
-  const url = query.toString() ? `${API_URL}?${query.toString()}` : API_URL;
-
-  const response = await fetch(url);
-
-  const data = await response.json();
-
-  return data;
 };
 export const getFoundItemById = async (id) => {
-  const response = await fetch(`${API_URL}/${id}`);
+  try {
+    const response = await api.get(`/${id}`);
 
-  const data = await response.json();
-
-  return data;
+    return response.data;
+  } catch (error) {
+    return error.response.data;
+  }
 };
 export const claimItem = async (id, claimData) => {
-  const response = await fetch(`${API_URL}/${id}/claim`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(claimData),
-  });
+  try {
+    const response = await api.post(`/${id}/claim`, claimData);
 
-  const data = await response.json();
-
-  return data;
+    return response.data;
+  } catch (error) {
+    return error.response.data;
+  }
 };
 export const updateClaim = async (id, formData) => {
-  const response = await fetch(`${API_URL}/${id}/claim`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(formData),
-  });
+  try {
+    const response = await api.put(`/${id}/claim`, formData);
 
-  return await response.json();
+    return response.data;
+  } catch (error) {
+    return error.response.data;
+  }
 };
+
 export const getMyClaims = async () => {
   try {
-    const response = await fetch(
-      "http://localhost:5000/api/found-items/my-claims",
-    );
+    const response = await api.get("/my-claims");
 
-    return await response.json();
+    return response.data;
   } catch (error) {
-    return {
-      success: false,
-      message: error.message,
-    };
+    return error.response.data;
   }
 };
 export const deleteClaim = async (id) => {
   try {
-    const response = await fetch(
-      `http://localhost:5000/api/found-items/${id}/claim`,
-      {
-        method: "DELETE",
-      },
-    );
+    const response = await api.delete(`/${id}/claim`);
 
-    return await response.json();
+    return response.data;
   } catch (error) {
-    return {
-      success: false,
-      message: error.message,
-    };
+    return error.response.data;
+  }
+};
+export const updateFoundItem = async (id, itemData) => {
+  try {
+    const response = await api.put(`/${id}`, itemData);
+
+    return response.data;
+  } catch (error) {
+    return error.response.data;
+  }
+};
+export const deleteFoundItem = async (id) => {
+  try {
+    const response = await api.delete(`/${id}`);
+
+    return response.data;
+  } catch (error) {
+    return (
+      error.response?.data || {
+        success: false,
+        message: "Something went wrong",
+      }
+    );
+  }
+};
+// ... (your existing code)
+
+// Approve a claim (Staff/Admin)
+export const approveClaim = async (id) => {
+  try {
+    const response = await api.put(`/${id}/approve`);
+    return response.data;
+  } catch (error) {
+    return error.response.data;
+  }
+};
+
+// Reject a claim (Staff/Admin)
+export const rejectClaim = async (id) => {
+  try {
+    const response = await api.put(`/${id}/reject`);
+    return response.data;
+  } catch (error) {
+    return error.response.data;
+  }
+};
+
+// Deliver a claimed item (Staff/Admin)
+export const deliverClaim = async (id) => {
+  try {
+    const response = await api.put(`/${id}/deliver`);
+    return response.data;
+  } catch (error) {
+    return error.response.data;
   }
 };

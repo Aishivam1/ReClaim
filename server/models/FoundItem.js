@@ -67,7 +67,7 @@ const foundItemSchema = new mongoose.Schema(
         trim: true,
       },
 
-      enrollmentNumber: {
+      userId: {
         type: String,
         trim: true,
       },
@@ -109,9 +109,23 @@ const foundItemSchema = new mongoose.Schema(
       trim: true,
     },
 
+    deliveredBy: {
+      type: String, // or { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
+      default: null,
+    },
+    deliveredDate: {
+      type: Date,
+      default: null,
+    },
+
+    deliveryRemark: {
+      type: String,
+      default: "",
+    },
+
     status: {
       type: String,
-      enum: ["FOUND", "VERIFICATION_PENDING", "CLAIMED", "RETURNED"],
+      enum: ["FOUND", "VERIFICATION_PENDING", "CLAIM_APPROVED", "DELIVERED"],
       default: "FOUND",
     },
   },

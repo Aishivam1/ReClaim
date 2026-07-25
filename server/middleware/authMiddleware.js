@@ -19,7 +19,7 @@ const authMiddleware = (req, res, next) => {
     );
 
     req.user = decoded;
-
+console.log("Decoded User:", decoded);
     next();
 
   } catch (error) {

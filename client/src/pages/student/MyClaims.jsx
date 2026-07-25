@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Eye, Pencil, X } from "lucide-react";
-import { getMyClaims, deleteClaim } from "../api/foundItemApi";
-import StatusBadge from "../components/StatusBadge";
+import { getMyClaims, deleteClaim } from "../../api/foundItemApi";
+import StatusBadge from "../../components/common/StatusBadge";
 
 function MyClaims() {
   const [claims, setClaims] = useState([]);

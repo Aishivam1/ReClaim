@@ -8,7 +8,7 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
 
-    enrollmentNumber: {
+    userId: {
       type: String,
       trim: true,
       unique: true,
